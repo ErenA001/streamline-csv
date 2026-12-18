@@ -33,3 +33,12 @@ export class NdjsonFormatError extends Error {
     this.name = 'NdjsonFormatError';
   }
 }
+
+/** A row cannot be represented in the chosen output format without losing data (e.g. a new CSV column). */
+export class OutputFormatError extends Error {
+  /** @param {string} message */
+  constructor(message) {
+    super(message);
+    this.name = 'OutputFormatError';
+  }
+}

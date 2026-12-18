@@ -103,12 +103,16 @@ console.log(report.rowsPerSecond);
 }
 ```
 
+### CSV output columns
+
+The CSV header is fixed by the first row that reaches the writer. Later rows may omit columns (written as empty fields) or list them in a different order. A row that carries a column **not in the header** (typical for NDJSON input whose objects have different keys) cannot be written without losing data, so the run stops with an `OutputFormatError` that names the line and the column (exit code 1). Use `--to ndjson`, or `--drop`/`--rename` to make the columns uniform.
+
 ### Exit codes
 
 | Code | Meaning |
 | --- | --- |
 | 0 | Success (rejected rows are reported, not fatal) |
-| 1 | Runtime or fatal data error (I/O error, broken CSV header) |
+| 1 | Runtime or fatal data error (I/O error, broken CSV header, a row with a column missing from the CSV header) |
 | 2 | Usage, configuration or schema error |
 | 3 | Finished, but rows were rejected and `--fail-on-reject` was given |
 | 130 | Interrupted by `SIGINT` |
@@ -134,7 +138,7 @@ npm run bench                         # streaming vs naive: time and peak RSS
 
 ## Roadmap (not implemented)
 
-`worker_threads` parallel validation, gzip input/output, external merge sort for exact constant-memory dedupe, schema inference, SQLite target, `--watch` mode, HTML/Markdown reports.
+`worker_threads` parallel validation, gzip input/output, external merge sort for exact constant-memory dedupe, schema inference, SQLite target, `--watch` mode, HTML/Markdown reports, `--max-errors` threshold.
 
 ## License
 

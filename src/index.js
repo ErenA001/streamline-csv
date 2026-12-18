@@ -2,7 +2,7 @@ export { BatchedWriter } from './batched-writer.js';
 export { BloomFilter } from './bloom.js';
 export { main, parseArgs } from './cli.js';
 export { CsvParser, MAX_RECORD_CHARS } from './csv-parser.js';
-export { CsvFormatError, NdjsonFormatError, SchemaError, UsageError } from './errors.js';
+export { CsvFormatError, NdjsonFormatError, OutputFormatError, SchemaError, UsageError } from './errors.js';
 export { NdjsonParser } from './ndjson-parser.js';
 export { runPipeline } from './pipeline.js';
 export { Quarantine } from './quarantine.js';

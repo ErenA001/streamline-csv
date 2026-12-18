@@ -1,4 +1,5 @@
 import { BatchedWriter } from './batched-writer.js';
+import { OutputFormatError } from './errors.js';
 
 const NEEDS_QUOTES = /[",\r\n]|^\s|\s$/;
 
@@ -21,16 +22,31 @@ function csvField(value, singleColumn) {
   return NEEDS_QUOTES.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
 }
 
-/** CSV writer. Columns are fixed by the first row it receives. */
+/**
+ * CSV writer. Columns are fixed by the first row it receives. A later row may omit columns
+ * (written as empty fields) or list them in another order, but a column that is not in the
+ * header cannot be written without losing data, so it fails loudly with an `OutputFormatError`.
+ */
 export class CsvWriter extends BatchedWriter {
   #columns = null;
+  #known = null;
 
   format(row) {
     const data = row.data;
     let out = '';
     if (this.#columns === null) {
       this.#columns = Object.keys(data);
+      this.#known = new Set(this.#columns);
       out = `${this.#columns.map((name) => csvField(name, false)).join(',')}\n`;
+    } else {
+      for (const key in data) {
+        if (!this.#known.has(key)) {
+          throw new OutputFormatError(
+            `row at line ${row.line}: column "${key}" is not in the CSV header (${this.#columns.join(', ')}); ` +
+              'the header is fixed by the first row. Use --to ndjson, or drop/rename the column',
+          );
+        }
+      }
     }
     const columns = this.#columns;
     const single = columns.length === 1;
