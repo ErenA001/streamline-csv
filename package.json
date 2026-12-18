@@ -1,0 +1,26 @@
+{
+  "name": "streamline-csv",
+  "version": "1.0.0",
+  "description": "A zero-dependency Node.js streaming pipeline that validates, cleans, transforms and deduplicates large CSV/NDJSON files with constant memory usage, backpressure handling and a quarantine file for bad rows.",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "streamline": "bin/streamline.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "bench": "node bench/bench.js"
+  },
+  "keywords": [
+    "csv",
+    "ndjson",
+    "streams",
+    "pipeline",
+    "bloom-filter",
+    "data-cleaning"
+  ],
+  "license": "MIT"
+}

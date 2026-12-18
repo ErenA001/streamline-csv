@@ -1,0 +1,41 @@
+{
+  "name": "streamline-csv",
+  "title": "StreamLine: Akış Tabanlı Büyük CSV/NDJSON Temizleme ve Dönüştürme Boru Hattı",
+  "description": "A zero-dependency Node.js streaming pipeline that validates, cleans, transforms and deduplicates large CSV/NDJSON files with constant memory usage, backpressure handling and a quarantine file for bad rows.",
+  "features": [
+    "Node.js Streams (Transform/pipeline) ile satır satır işleme; dosya boyutundan bağımsız sabit bellek kullanımı",
+    "Elle yazılmış RFC 4180 uyumlu CSV ayrıştırıcı (tırnaklı alanlar, kaçışlı tırnak, alan içinde satır sonu, chunk sınırlarında bölünen kayıtlar)",
+    "NDJSON okuma/yazma ve CSV <-> NDJSON format dönüşümü",
+    "Bildirimsel JSON şema dosyası: sütun tipleri (string, int, float, bool, date, enum), zorunluluk, min/max, regex ve varsayılan değerler",
+    "Temizleme adımları: boşluk kırpma, büyük/küçük harf normalizasyonu, tarih formatı standardizasyonu, sütun yeniden adlandırma/silme",
+    "Anahtar sütunlara göre tekilleştirme (Bloom filter ile düşük bellekli ön eleme, kesin kontrol için opsiyonel mod)",
+    "Geçersiz satırlar için karantina dosyası: orijinal satır numarası, ham veri ve hata nedeni ile birlikte yazılır, ana akış durmaz",
+    "Sonuç raporu: okunan/yazılan/reddedilen satır sayısı, sütun bazında hata dağılımı, işlem süresi ve satır/sn verimi",
+    "Eklenti benzeri adım mimarisi: her temizleme adımı bağımsız, test edilebilir bir Transform; CLI'dan veya yapılandırma dosyasından sıralanabilir",
+    "CLI arayüzü (process.argv ile elle ayrıştırma), anlamlı çıkış kodları ve SIGINT ile düzgün kapanış",
+    "node:test ile birim ve entegrasyon testleri; bellek kullanımını doğrulayan büyük dosya (ör. 1M satır) testi"
+  ],
+  "concepts": [
+    "Node.js Streams, backpressure ve stream.pipeline ile hata yayılımı",
+    "Durum makinesi (state machine) tabanlı ayrıştırıcı tasarımı ve chunk sınırı problemleri",
+    "Bellek verimli veri yapıları: Bloom filter, olasılıksal veri yapılarının yanlış pozitif ödünleşimi",
+    "Boru hattı (pipeline) ve strateji/eklenti mimarisi, tek sorumluluk ilkesi",
+    "Şema doğrulama ve hata toplama (fail-fast yerine fail-soft) stratejileri",
+    "Dead-letter / karantina kuyruğu deseni",
+    "Sıfır bağımlılıkla CLI geliştirme, çıkış kodları ve sinyal yönetimi",
+    "node:test ile test yazma, geçici dosyalar ve akış testleri",
+    "Performans ölçümü: process.memoryUsage ve satır/sn karşılaştırması"
+  ],
+  "stretch_goals": [
+    "worker_threads ile satır gruplarını paralel doğrulayan çok çekirdekli mod",
+    "Gzip (.csv.gz) girdi/çıktı desteği için zlib akışlarını boru hattına ekleme",
+    "Harici sıralama (external merge sort) ile çok büyük dosyalarda kesin tekilleştirme",
+    "Şema çıkarımı: örnek bir dosyadan otomatik şema önerisi üretme",
+    "Parquet benzeri sütunlu çıktı veya SQLite'a toplu (batch) yazma hedefi",
+    "--watch modu ile klasöre düşen yeni dosyaları otomatik işleme",
+    "Rapor çıktısını HTML veya Markdown olarak üretme ve hata dağılımı grafikleri ekleme"
+  ],
+  "language": "javascript",
+  "category": "veri-isleme",
+  "difficulty": 2
+}

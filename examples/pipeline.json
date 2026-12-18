@@ -1,0 +1,20 @@
+{
+  "schema": {
+    "columns": {
+      "id": { "type": "int", "required": true, "min": 1 },
+      "name": { "type": "string", "required": true },
+      "email": { "type": "string", "required": true, "pattern": "^[^@\\s]+@[^@\\s]+$" },
+      "age": { "type": "int", "min": 0, "max": 120 },
+      "status": { "type": "enum", "values": ["active", "inactive"] }
+    }
+  },
+  "steps": [
+    { "step": "trim" },
+    { "step": "case", "lower": ["email", "status"], "title": ["name"] },
+    { "step": "date", "columns": ["signup"], "formats": ["DD.MM.YYYY", "YYYY-MM-DD"] },
+    { "step": "validate" },
+    { "step": "dedupe", "keys": ["email"], "exact": true },
+    { "step": "rename", "map": { "signup": "signup_date" } },
+    { "step": "drop", "columns": ["internal_note"] }
+  ]
+}

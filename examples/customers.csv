@@ -1,0 +1,9 @@
+id,name,email,age,signup,status,internal_note
+1, ayşe yilmaz ,AYSE@example.com,34,15.03.2023,Active,vip
+2,mehmet demir,mehmet@example.com,29,2022-11-02,INACTIVE,
+3,ali veli,ali@example.com,abc,01.01.2023,active,x
+4,ece kaya,ece@example.com,41,31.02.2023,active,
+5,AYSE YILMAZ,ayse@example.com,35,16.03.2023,active,dup
+6,,fatma@example.com,22,05.05.2022,active,
+7,hasan can,hasan@example.com,30,12.12.2021,pending,
+8,"şahin, elif",elif@example.com,28,12.12.2022,ACTIVE,
